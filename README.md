@@ -4,7 +4,7 @@ Marketing website for **NuDesign Builders**, a Central Florida design/build firm
 Built with [Astro](https://astro.build/): fast, static, accessible (WCAG 2.1 AA),
 and responsive across desktop, tablet, and mobile.
 
-**Live site:** https://sageselab.github.io/NuDesign-Website/
+**Live site:** https://sagelab.io/NuDesign-Website/
 
 ## Develop
 
