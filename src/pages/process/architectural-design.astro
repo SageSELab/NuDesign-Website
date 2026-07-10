@@ -1,0 +1,44 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+---
+
+<ServicePage
+  eyebrow="Our Process"
+  title="Architectural Design"
+  lede="Where every project begins — translating your goals, your site, and your budget into a buildable design."
+  path="/process/architectural-design/"
+  crumbs={[{ label: 'Our Process', href: '/process/' }, { label: 'Architectural Design' }]}
+  features={[
+    {
+      eyebrow: 'The design/build advantage',
+      title: 'Architect and builder, in the same office',
+      imageAlt: 'Single-story ranch home with stone accents and a teal front door',
+      src: '/images/projects/home-ranch-exterior.jpg',
+      paragraphs: [
+        'A great design is the cornerstone to constructing a great build. Our in-house architectural department offers a seamless transition from the design to the construction phase, with constant communication throughout every step.',
+        'When the architect and builder are in the same office, it is easy to consult with the team to determine the most cost-effective way to build a project. Many firms claim to be design/build but, in fact, only have a relationship with a few architects on a project-by-project basis.',
+      ],
+    },
+    {
+      eyebrow: 'Why hire an architect',
+      title: 'Plans that protect you',
+      imageAlt: 'Two-story custom home with a brick-and-stucco facade and an arched entry',
+      src: '/images/projects/home-exterior-front.jpg',
+      paragraphs: [
+        'The most obvious way an architect protects you is by guaranteeing that your thoughts, ideas, and wishes are clearly defined and illustrated through construction drawings — giving you time to work through space planning, lot limitations, and floor-plan flow.',
+        'The plans also determine cost and give a clear vision of your project. Well-thought-out plans let you get competitive, comparable bids and make an informed decision — instead of each builder pricing the job the way they would build it.',
+      ],
+    },
+  ]}
+  checklist={{
+    title: 'What the construction documents include',
+    items: [
+      'An initial client meeting: needs, wants, budget, existing conditions',
+      'Floor plan and basic exterior elevations',
+      'Lighting and electrical plans',
+      'Plumbing plans and a building section',
+      'Structural engineering plans and details',
+      'Building-code information and location maps',
+    ],
+  }}
+/>

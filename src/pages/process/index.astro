@@ -1,0 +1,84 @@
+---
+import SectionLanding from '../../components/SectionLanding.astro';
+import { processSteps } from '../../data/content';
+---
+
+<SectionLanding
+  sectionHref="/process/"
+  eyebrow="Our Process"
+  title="Our Process"
+  lede="A transparent, design-led path from first idea to handover — so you always know what happens next."
+  intro="Every project is different, but our method is consistent. Here’s the journey we’ll take together, whichever type of project you’re planning."
+  images={{
+    '/process/architectural-design/': '/images/projects/home-ranch-exterior.jpg',
+    '/process/new-construction/': '/images/projects/home-exterior-front.jpg',
+    '/process/renovation/': '/images/projects/master-bath.jpg',
+    '/process/outdoor-living/': '/images/projects/home-lanai-fireplace.jpg',
+    '/process/faq/': '/images/projects/living-room.jpg',
+  }}
+>
+  <section class="section section--alt">
+    <div class="container stack stack--l">
+      <div class="section-head">
+        <span class="eyebrow">The journey</span>
+        <h2>Five steps, start to finish.</h2>
+      </div>
+      <ol class="steps" role="list">
+        {
+          processSteps.map((s) => (
+            <li class="step">
+              <span class="step__n" aria-hidden="true">{s.n}</span>
+              <div>
+                <h3 class="step__title">{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</SectionLanding>
+
+<style>
+  .section-head {
+    max-width: 40rem;
+  }
+  .section-head .eyebrow {
+    margin-bottom: var(--space-2xs);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-l);
+  }
+  @media (min-width: 48em) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .step {
+    display: flex;
+    gap: var(--space-m);
+    background: var(--color-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+  }
+  .step__n {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: var(--weight-bold);
+    color: var(--color-accent);
+    line-height: 1;
+  }
+  .step__title {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-3xs);
+  }
+  .step p {
+    color: var(--text-muted);
+  }
+</style>

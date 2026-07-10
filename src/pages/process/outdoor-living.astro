@@ -1,0 +1,44 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+---
+
+<ServicePage
+  eyebrow="Our Process"
+  title="Outdoor Living Process"
+  lede="How we design and build spaces beyond the walls — integrated with the home and made for the elements."
+  path="/process/outdoor-living/"
+  crumbs={[{ label: 'Our Process', href: '/process/' }, { label: 'Outdoor Living' }]}
+  features={[
+    {
+      eyebrow: 'Design',
+      title: 'Start with how you’ll use it',
+      imageAlt: 'Outdoor patio at dusk with a hot tub, paver decking, and lounge seating',
+      src: '/images/projects/outdoor-living.jpg',
+      paragraphs: [
+        'We design outdoor spaces the way we design interiors — around real use. Where’s the sun at dinnertime? How do people move between kitchen, table, and fire? The plan follows the answers.',
+        'Properly planned, an outdoor living space becomes an extension of your interior space that can be used most of the year — for relaxation and entertaining alike.',
+      ],
+    },
+    {
+      eyebrow: 'Build',
+      title: 'Details that survive the weather',
+      imageAlt: 'Covered lanai with a brick fireplace and travertine floor overlooking a screened pool',
+      src: '/images/projects/home-lanai-fireplace.jpg',
+      paragraphs: [
+        'Outdoor construction is all about water and wear. We get the unglamorous details right — drainage, flashing, footings, and material selection — so your space performs for decades.',
+        'Lighting, power, and gas are planned in early, so the finished space is as functional after dark as it is at noon.',
+      ],
+    },
+  ]}
+  checklist={{
+    title: 'From plan to patio',
+    items: [
+      'Site and drainage assessment',
+      'Integrated design with the home’s architecture',
+      'Structural footings and framing',
+      'Durable, weather-appropriate materials',
+      'Integrated lighting, power, and gas',
+      'Weather-tested surfaces built to last',
+    ],
+  }}
+/>

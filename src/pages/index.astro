@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import SectionCard from '../components/SectionCard.astro';
+import Testimonial from '../components/Testimonial.astro';
+import CTA from '../components/CTA.astro';
+import { u } from '../lib/url';
+import { stats, values, testimonials } from '../data/content';
+---
+
+<BaseLayout
+  title="Home"
+  isHome={true}
+  description="NuDesign Builders is a design-build firm crafting modern residential and commercial spaces — architecture, construction, and craft under one accountable roof."
+>
+  <Hero
+    eyebrow="Design/Build · Residential & Commercial"
+    title="One build at a time."
+    lede="Since 2007, NuDesign Builders has designed and built custom homes, renovations, outdoor living, and commercial spaces across Central Florida — a client-centered design/build team accountable from the first sketch to the final coat of paint."
+  />
+
+  <!-- Stats -->
+  <section class="section--tight section--alt">
+    <div class="container">
+      <Stats items={stats} />
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section">
+    <div class="container intro">
+      <span class="eyebrow">Why NuDesign</span>
+      <div class="intro__grid">
+        <h2 class="intro__title">
+          We believe a great build starts with great design — and ends with people who still love where they live and work.
+        </h2>
+        <div class="intro__values">
+          {
+            values.map((v) => (
+              <div class="value">
+                <h3 class="value__title">{v.title}</h3>
+                <p>{v.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="section section--alt">
+    <div class="container stack stack--l">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2>From the ground up, or reimagined.</h2>
+      </div>
+      <div class="grid grid--2 grid--4">
+        <SectionCard
+          title="Residential"
+          href="/residential/"
+          description="Custom homes, renovations, and outdoor living designed around how you live."
+          src="/images/projects/home-exterior-front.jpg"
+          cta="Explore residential"
+          imageAlt="Two-story custom home with a brick-and-stucco facade and arched entry"
+        />
+        <SectionCard
+          title="Commercial"
+          href="/commercial/"
+          description="Offices, retail, and hospitality spaces built for how your business works."
+          src="/images/projects/commercial-office.jpg"
+          cta="Explore commercial"
+          imageAlt="Commercial office lobby with a wood-slat feature wall"
+        />
+        <SectionCard
+          title="Our Process"
+          href="/process/"
+          description="A transparent, design-led path from first idea to handover — with no surprises."
+          src="/images/projects/home-kitchen.jpg"
+          cta="See how we work"
+          imageAlt="Custom kitchen with a quartz island and hardwood floors"
+        />
+        <SectionCard
+          title="Our Company"
+          href="/company/"
+          description="Meet the team and the values behind every project."
+          src="/images/projects/living-room.jpg"
+          cta="About us"
+          imageAlt="Warm traditional living room with a staircase and fireplace"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials preview -->
+  <section class="section">
+    <div class="container stack stack--l">
+      <div class="section-head">
+        <span class="eyebrow">In their words</span>
+        <h2>Clients who’d build with us again.</h2>
+      </div>
+      <div class="grid grid--3">
+        {testimonials.slice(0, 3).map((t) => <Testimonial {...t} />)}
+      </div>
+      <p><a class="link-arrow" href={u('/company/testimonials/')}>Read more testimonials</a></p>
+    </div>
+  </section>
+
+  <!-- Online Client Access -->
+  <section class="section section--tight section--alt">
+    <div class="container access">
+      <div class="stack">
+        <span class="eyebrow">Online client access</span>
+        <h2 class="access__title">Your project, at your fingertips.</h2>
+        <p>
+          A remodeling project is an exciting and important endeavor, and we want the process to
+          be as smooth and enjoyable as possible. That’s why every client gets access to a secure
+          website with all the details of their project — selections, upgrades, financial
+          decisions, questions, documents, and photos — whether you’re at home, at work, on the
+          road, or on vacation.
+        </p>
+        <p><a class="link-arrow" href={u('/company/mission/')}>Read our mission</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .intro__grid {
+    display: grid;
+    gap: var(--space-xl);
+    margin-top: var(--space-m);
+  }
+  @media (min-width: 56em) {
+    .intro__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-3xl);
+    }
+  }
+  .intro__title {
+    font-size: var(--step-3);
+    max-width: 20ch;
+  }
+  .intro__values {
+    display: grid;
+    gap: var(--space-l);
+  }
+  @media (min-width: 30em) {
+    .intro__values {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .value__title {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-3xs);
+  }
+  .value p {
+    color: var(--text-muted);
+  }
+  .section-head {
+    max-width: 40rem;
+  }
+  .section-head .eyebrow {
+    margin-bottom: var(--space-2xs);
+  }
+  .access {
+    max-width: var(--container-narrow);
+  }
+  .access p {
+    color: var(--text-muted);
+  }
+</style>

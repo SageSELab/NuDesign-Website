@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Testimonial from '../../components/Testimonial.astro';
+import CTA from '../../components/CTA.astro';
+import { testimonials } from '../../data/content';
+
+const crumbs = [{ label: 'Our Company', href: '/company/' }, { label: 'Testimonials' }];
+---
+
+<BaseLayout title="Testimonials" description="What NuDesign Builders clients say about working with us." path="/company/testimonials/">
+  <PageHero
+    eyebrow="Our Company"
+    title="Testimonials"
+    lede="The best measure of our work is whether clients would do it again — and send their friends. Here’s what they tell us."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container">
+      <ul class="tgrid" role="list">
+        {testimonials.map((t) => <li><Testimonial {...t} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CTA
+    title="Ready to start the conversation?"
+    text="We’d love to hear about your project and show you how we work."
+  />
+</BaseLayout>
+
+<style>
+  .tgrid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40em) {
+    .tgrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64em) {
+    .tgrid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

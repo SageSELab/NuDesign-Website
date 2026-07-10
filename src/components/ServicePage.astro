@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import Feature from './Feature.astro';
+import CTA from './CTA.astro';
+
+type Kind = 'exterior' | 'interior' | 'outdoor' | 'commercial' | 'portrait' | 'plan';
+interface FeatureBlock {
+  eyebrow?: string;
+  title: string;
+  imageAlt: string;
+  kind?: Kind;
+  seed?: number;
+  src?: string;
+  paragraphs: string[];
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  description?: string;
+  path: string;
+  crumbs: { label: string; href?: string }[];
+  features: FeatureBlock[];
+  checklist?: { title: string; lede?: string; items: string[] };
+}
+const { eyebrow, title, lede, description, path, crumbs, features, checklist } = Astro.props;
+---
+
+<BaseLayout title={title} description={description ?? lede} path={path}>
+  <PageHero eyebrow={eyebrow} title={title} lede={lede} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container stack" style="--flow: var(--space-3xl);">
+      {
+        features.map((f, i) => (
+          <Feature
+            eyebrow={f.eyebrow}
+            title={f.title}
+            imageAlt={f.imageAlt}
+            kind={f.kind ?? 'exterior'}
+            seed={f.seed ?? i}
+            src={f.src}
+            reverse={i % 2 === 1}
+          >
+            {f.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </Feature>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    checklist && (
+      <section class="section section--alt">
+        <div class="container svc-list">
+          <div class="stack">
+            <span class="eyebrow">What to expect</span>
+            <h2>{checklist.title}</h2>
+            {checklist.lede && <p class="lede">{checklist.lede}</p>}
+          </div>
+          <ul class="checklist" role="list">
+            {checklist.items.map((i) => (
+              <li>{i}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <slot />
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .svc-list {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  @media (min-width: 56em) {
+    .svc-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+  }
+  .checklist li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--color-accent-soft);
+    border: 2px solid var(--color-accent);
+  }
+  .checklist li::after {
+    content: '';
+    position: absolute;
+    left: 0.36rem;
+    top: 0.4em;
+    width: 0.42rem;
+    height: 0.22rem;
+    border-left: 2px solid var(--color-accent-strong);
+    border-bottom: 2px solid var(--color-accent-strong);
+    transform: rotate(-45deg);
+  }
+</style>

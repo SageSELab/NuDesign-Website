@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import SectionCard from './SectionCard.astro';
+import CTA from './CTA.astro';
+import { nav } from '../data/site';
+
+interface Props {
+  sectionHref: string; // e.g. "/residential/"
+  eyebrow: string;
+  title: string;
+  lede: string;
+  intro?: string;
+  /** Map of child href → real photo src (falls back to SVG placeholder). */
+  images?: Record<string, string>;
+}
+const { sectionHref, eyebrow, title, lede, intro, images = {} } = Astro.props;
+const node = nav.find((n) => n.href === sectionHref);
+const children = node?.children ?? [];
+
+/** Pick an illustrative motif from the child label. */
+function kindFor(label: string): 'exterior' | 'interior' | 'outdoor' | 'commercial' | 'portrait' | 'plan' {
+  const l = label.toLowerCase();
+  if (l.includes('outdoor')) return 'outdoor';
+  if (l.includes('gallery')) return 'interior';
+  if (l.includes('renovation')) return 'interior';
+  if (l.includes('commercial')) return 'commercial';
+  if (l.includes('architectural') || l.includes('design') || l.includes('faq')) return 'plan';
+  return 'exterior';
+}
+---
+
+<BaseLayout title={title} description={lede} path={sectionHref}>
+  <PageHero eyebrow={eyebrow} title={title} lede={lede} crumbs={[{ label: title }]} />
+
+  <section class="section">
+    <div class="container stack stack--l">
+      {intro && <p class="lede container--narrow" style="margin-inline:0;">{intro}</p>}
+      <ul class="landing-grid" role="list">
+        {
+          children.map((c, i) => (
+            <li>
+              <SectionCard
+                title={c.label}
+                href={c.href}
+                description={c.description}
+                kind={kindFor(c.label)}
+                seed={i}
+                src={images[c.href]}
+                cta={`View ${c.label.toLowerCase()}`}
+                imageAlt={`${c.label} — ${title}`}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <slot />
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .landing-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40em) {
+    .landing-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64em) {
+    .landing-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

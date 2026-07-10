@@ -1,0 +1,44 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+---
+
+<ServicePage
+  eyebrow="Our Process"
+  title="New Construction Process"
+  lede="How a ground-up project moves from approved drawings to a finished, warrantied building."
+  path="/process/new-construction/"
+  crumbs={[{ label: 'Our Process', href: '/process/' }, { label: 'New Construction' }]}
+  features={[
+    {
+      eyebrow: 'A blank sheet of paper',
+      title: 'Freedom to build your dream from scratch',
+      imageAlt: 'Rear exterior of a custom home above a terraced, landscaped lawn',
+      src: '/images/projects/home-rear-lawn.jpg',
+      paragraphs: [
+        'Ground-up builds allow you the freedom to start with a blank sheet of paper and a raw piece of land, limited only by your imagination and budget. A new build has far fewer limitations than a renovation, though it generally costs more up front.',
+        'Building from the ground up makes possible things that are cost-prohibitive or simply impossible in a renovation — a green home, newer construction methods, advances in structural engineering, and features like corner sliding glass doors and cantilevered beams.',
+      ],
+    },
+    {
+      eyebrow: 'Design & plan',
+      title: 'Take a “walk through” on paper',
+      imageAlt: 'Two-story custom home with a brick-and-stucco facade and an arched entry',
+      src: '/images/projects/home-exterior-front.jpg',
+      paragraphs: [
+        'The process starts by assessing your current and future needs. It helps to research ideas in magazines, on Pinterest and Houzz, and flag exterior designs and floor plans you love. Whether you start with a clean sheet or a basic floor plan, the plans are the critical step that guides pricing, engineering, and enjoyment of the space.',
+        'A useful tip: visualize your home and do a theoretical “walk through” on paper. Where do you drop your keys, how do you like to cook dinner, where do the kids do homework? These daily routines dictate how your space is laid out and the flow from room to room.',
+      ],
+    },
+  ]}
+  checklist={{
+    title: 'From permit to move-in',
+    items: [
+      'Contract signed and permit submitted for approval',
+      'Site work, underground utilities, and horizontal concrete',
+      'Structure framed up to the dry-in stage',
+      'Electrical, HVAC, and plumbing rough-ins',
+      'Insulation, windows, doors, and drywall',
+      'Trim, cabinetry, final inspections, and final walk-through',
+    ],
+  }}
+/>

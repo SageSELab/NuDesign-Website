@@ -1,0 +1,55 @@
+---
+import { u } from '../lib/url';
+interface Props {
+  title?: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  title = 'Let’s build something enduring.',
+  text = 'Tell us about your project and we’ll help you shape it — from first sketch to final walkthrough.',
+  primaryLabel = 'Start your project',
+  primaryHref = '/contact/',
+  secondaryLabel = 'Explore our process',
+  secondaryHref = '/process/',
+} = Astro.props;
+---
+
+<section class="section section--inverse cta">
+  <div class="container cta__inner">
+    <div class="stack">
+      <h2>{title}</h2>
+      <p class="lede">{text}</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn btn--accent" href={u(primaryHref)}>{primaryLabel}</a>
+      {secondaryLabel && <a class="btn btn--outline" href={u(secondaryHref)}>{secondaryLabel}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__inner {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 56em) {
+    .cta__inner {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+  @media (min-width: 56em) {
+    .cta__actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

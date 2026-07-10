@@ -1,0 +1,72 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { u, stripBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Page path for canonical/OG, e.g. "/company/". Defaults to current. */
+  path?: string;
+  /** Set true only on the homepage so <title> isn't "Home | NuDesign …". */
+  isHome?: boolean;
+}
+
+const { title, description = site.description, path, isHome = false } = Astro.props;
+const canonicalPath = path ?? stripBase(Astro.url.pathname);
+const canonical = new URL(u(canonicalPath), Astro.site ?? Astro.url).href;
+const pageTitle = isHome ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: site.name,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  url: new URL(u('/'), Astro.site ?? Astro.url).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.zip,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#16181d" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={u('/sitemap.xml')} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

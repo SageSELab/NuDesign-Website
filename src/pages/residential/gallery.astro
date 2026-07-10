@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import CTA from '../../components/CTA.astro';
+import { residentialGallery } from '../../data/content';
+
+const crumbs = [{ label: 'Our Residential', href: '/residential/' }, { label: 'Gallery' }];
+---
+
+<BaseLayout title="Residential Gallery" description="A portfolio of NuDesign Builders' residential work — new homes, renovations, and outdoor living." path="/residential/gallery/">
+  <PageHero
+    eyebrow="Our Residential"
+    title="Residential Gallery"
+    lede="A selection of homes, renovations, and outdoor spaces. Select any image to view it larger — every image includes a full text description."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container">
+      <Gallery items={residentialGallery} label="Residential project gallery" />
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

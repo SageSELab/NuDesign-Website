@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nav } from '../data/site';
+import { u } from '../lib/url';
+---
+
+<BaseLayout title="Page not found" description="The page you’re looking for can’t be found.">
+  <section class="section notfound">
+    <div class="container container--narrow stack stack--l">
+      <span class="eyebrow">Error 404</span>
+      <h1>We couldn’t find that page.</h1>
+      <p class="lede">
+        The page may have moved or no longer exists. Here are some good places to pick things
+        back up:
+      </p>
+      <ul class="notfound__links" role="list">
+        <li><a href={u('/')}>Home</a></li>
+        {nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
+      </ul>
+      <p><a class="btn btn--accent" href={u('/contact/')}>Contact us</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: var(--space-3xl);
+  }
+  .notfound__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+  }
+  .notfound__links a {
+    font-weight: var(--weight-semibold);
+  }
+</style>

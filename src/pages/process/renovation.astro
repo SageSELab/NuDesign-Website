@@ -1,0 +1,44 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+---
+
+<ServicePage
+  eyebrow="Our Process"
+  title="Renovation Process"
+  lede="A different animal than new construction — tying new to old seamlessly, and protecting your home throughout."
+  path="/process/renovation/"
+  crumbs={[{ label: 'Our Process', href: '/process/' }, { label: 'Renovation' }]}
+  features={[
+    {
+      eyebrow: 'A different animal',
+      title: 'Blending the new into the old',
+      imageAlt: 'Warm traditional living room with a staircase and fireplace lit at dusk',
+      src: '/images/projects/living-room.jpg',
+      paragraphs: [
+        'Renovating to add space, reconfigure your existing layout, or freshen up your finishes can make your home do all the things you wished it always would. But a renovation is a completely different animal than new construction, with many more factors to manage.',
+        'How do we tie the new to the old so you can’t tell in the finished product? How do we make the floor plan flow as if the home always had the extra space? Where will you live during construction? These questions present real opportunities — which is why it matters that your builder has taken on projects of your scale before.',
+      ],
+    },
+    {
+      eyebrow: 'Design, permit & build',
+      title: 'Permitted work that protects you',
+      imageAlt: 'Renovated master bathroom with a wood double vanity, marble counters, and a soaking tub',
+      src: '/images/projects/master-bath.jpg',
+      paragraphs: [
+        'The first step is a great relationship with your builder and an initial meeting to discuss design intent, your family’s needs, budget, and timeframes. As a design/build firm with our own staff architect, we can turn your ideas into an accurate vision so you get true, comparable bids.',
+        'We always pull the proper permits. Permitted work protects you for years — properly reflecting the additional space on appraisals and tax rolls — and gives you the documentation to prove the work was done to code.',
+      ],
+    },
+  ]}
+  checklist={{
+    title: 'How a renovation runs',
+    items: [
+      'Initial meeting: design intent, needs, budget, timeframe',
+      'In-house design and agreed allowances for finishes',
+      'Contract, deposit, and permit through your municipality',
+      'Demolition with temporary barriers protecting untouched areas',
+      'Framing, rough-ins, and a walk-through before drywall',
+      'Final inspections, punch list, and Certificate of Occupancy',
+    ],
+  }}
+/>

@@ -1,0 +1,100 @@
+---
+import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
+import { u } from '../lib/url';
+interface Props {
+  title: string;
+  href: string;
+  description?: string;
+  kind?: 'exterior' | 'interior' | 'outdoor' | 'commercial' | 'portrait' | 'plan';
+  seed?: number;
+  imageAlt?: string;
+  /** Real photo path; falls back to the SVG placeholder when omitted. */
+  src?: string;
+  cta?: string;
+}
+const {
+  title,
+  href,
+  description,
+  kind = 'exterior',
+  seed = 0,
+  imageAlt,
+  src,
+  cta = 'Explore',
+} = Astro.props;
+const alt = imageAlt ?? `${title} — representative image`;
+---
+
+<article class="card">
+  <div class="card__media">
+    {src ? <Photo src={src} alt={alt} ratio="4 / 3" /> : <Placeholder alt={alt} kind={kind} seed={seed} ratio="4 / 3" />}
+  </div>
+  <div class="card__body">
+    <h3 class="card__title">
+      <a href={u(href)}>{title}</a>
+    </h3>
+    {description && <p class="card__desc">{description}</p>}
+    <span class="link-arrow card__cta" aria-hidden="true">{cta}</span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .card:focus-within {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-accent);
+  }
+  .card__media :global(.ph),
+  .card__media :global(.photo) {
+    border-radius: 0;
+  }
+  .card__body {
+    padding: var(--space-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    flex: 1;
+  }
+  .card__title {
+    font-size: var(--step-1);
+  }
+  .card__title a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  /* Stretched link: whole card is a pointer target, accessible name stays the title */
+  .card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .card__desc {
+    color: var(--text-muted);
+    font-size: var(--step-0);
+  }
+  .card__cta {
+    margin-top: auto;
+    padding-top: var(--space-2xs);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+
+const crumbs = [{ label: 'Contact' }];
+---
+
+<BaseLayout title="Contact" description="Start a conversation with NuDesign Builders about your residential or commercial project." path="/contact/">
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s talk about your project"
+    lede="Finding a builder and architect you can trust and depend on is not easy. We do the best we can with every job — and have the references to back it up. Tell us what you’re imagining."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-form">
+        <h2 class="visually-hidden">Contact form</h2>
+        <ContactForm />
+      </div>
+
+      <aside class="contact-aside" aria-label="Other ways to reach us">
+        <div class="contact-card">
+          <h2>Reach us directly</h2>
+          <dl class="contact-details">
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={site.phoneHref}>{site.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Fax</dt>
+              <dd>{site.fax}</dd>
+            </div>
+            <div>
+              <dt>Main Office</dt>
+              <dd>
+                <address>
+                  {site.address.street}<br />
+                  {site.address.city}, {site.address.region} {site.address.zip}
+                </address>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact-card contact-card--muted">
+          <h2>Prefer not to call?</h2>
+          <p>
+            No problem. Email or the form above reach us just as quickly, and we’re glad to
+            correspond entirely in writing. If you’d like a video call with captions, just say
+            so and we’ll set it up.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+  @media (min-width: 64em) {
+    .contact-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  .contact-card {
+    background: var(--color-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+  }
+  .contact-card + .contact-card {
+    margin-top: var(--space-l);
+  }
+  .contact-card--muted {
+    background: var(--color-cloud);
+  }
+  .contact-card h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-s);
+  }
+  .contact-details {
+    margin: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+  .contact-details dt {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-muted);
+    font-weight: var(--weight-semibold);
+  }
+  .contact-details dd {
+    margin: var(--space-3xs) 0 0;
+    font-size: var(--step-1);
+  }
+  .contact-details address {
+    font-style: normal;
+    font-size: var(--step-0);
+  }
+  .contact-card--muted p {
+    color: var(--text-muted);
+  }
+</style>

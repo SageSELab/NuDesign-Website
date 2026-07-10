@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- NuDesign Builders brand logo. Font-family carries a fallback stack so the
+     wordmark still renders cleanly where Gill Sans is not installed. -->
+<svg version="1.1" xmlns:xl="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://www.w3.org/2000/svg" viewBox="260 447 464 230" width="464" height="230">
+  <defs>
+    <linearGradient x1="0" x2="1" id="Gradient" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a5a5a5"/>
+      <stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <linearGradient id="Obj_Gradient" xl:href="#Gradient" gradientTransform="translate(353.5005 556.7617) rotate(90) scale(120)"/>
+    <linearGradient x1="0" x2="1" id="Gradient_2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fd4046"/>
+      <stop offset=".55709135" stop-color="#a3383d"/>
+      <stop offset="1" stop-color="#333"/>
+    </linearGradient>
+    <linearGradient id="Obj_Gradient_2" xl:href="#Gradient_2" gradientTransform="translate(320 461) rotate(90) scale(120)"/>
+  </defs>
+  <g id="Canvas_1" fill-opacity="1" stroke-opacity="1" stroke="none" fill="none" stroke-dasharray="none">
+    <title>NuDesign Builders</title>
+    <g id="Canvas_1_Layer_1">
+      <g id="Graphic_4">
+        <rect x="293.5005" y="556.7617" width="120" height="120" fill="url(#Obj_Gradient)"/>
+      </g>
+      <g id="Graphic_3">
+        <rect x="260" y="461" width="120" height="120" fill="url(#Obj_Gradient_2)"/>
+      </g>
+      <g id="Graphic_5">
+        <text transform="translate(395.66406 447.35156)" fill="black">
+          <tspan font-family="'Gill Sans', 'Gill Sans MT', Calibri, 'Segoe UI', system-ui, sans-serif" font-size="108" fill="black" x="0" y="99" xml:space="preserve">Nu</tspan>
+        </text>
+      </g>
+      <g id="Graphic_6">
+        <text transform="translate(420.77103 545.74884)" fill="black">
+          <tspan font-family="'Gill Sans', 'Gill Sans MT', Calibri, 'Segoe UI', system-ui, sans-serif" font-size="108" fill="black" x="0" y="99" xml:space="preserve">Design</tspan>
+        </text>
+      </g>
+    </g>
+  </g>
+</svg>

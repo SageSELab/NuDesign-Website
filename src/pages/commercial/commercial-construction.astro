@@ -1,0 +1,45 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+---
+
+<ServicePage
+  eyebrow="Our Commercial"
+  title="Commercial Construction"
+  lede="From highly detailed interior build-outs to standard office design — a seamless approach to all your tenant improvement needs."
+  path="/commercial/commercial-construction/"
+  crumbs={[{ label: 'Our Commercial', href: '/commercial/' }, { label: 'Commercial Construction' }]}
+  features={[
+    {
+      eyebrow: 'Tenant improvements',
+      title: 'A seamless approach to your build-out',
+      imageAlt: 'Commercial office lobby with a wood-slat feature wall and lounge seating',
+      src: '/images/projects/commercial-office.jpg',
+      paragraphs: [
+        'NuDesign Builders specializes in a variety of tenant improvements — ranging from highly detailed interior build-outs to standard cubicle office design.',
+        'Our commitment to quality craftsmanship, coupled with constant communication, provides a seamless approach to all tenant improvement needs.',
+      ],
+    },
+    {
+      eyebrow: 'Expert knowledge',
+      title: 'Experience across the spaces business depends on',
+      imageAlt: 'Single-story community building with a landscaped courtyard and covered walkways',
+      src: '/images/projects/commercial-community.jpg',
+      paragraphs: [
+        'We have expert knowledge in retail and office space, educational build-outs, healthcare buildings, and fitness facilities.',
+        'Because architecture and construction sit together at NuDesign, decisions keep moving and accountability stays clear — so your space opens when you need it to.',
+      ],
+    },
+  ]}
+  checklist={{
+    title: 'Sectors we serve',
+    lede: 'Expert knowledge across the environments businesses depend on.',
+    items: [
+      'Retail and showroom fit-outs',
+      'Office space and interior build-outs',
+      'Educational build-outs',
+      'Healthcare and medical buildings',
+      'Fitness facilities',
+      'Restaurants, bars, and hospitality',
+    ],
+  }}
+/>

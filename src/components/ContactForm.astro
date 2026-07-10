@@ -1,0 +1,306 @@
+---
+/* Accessible contact form.
+   Baseline works with native HTML5 validation; the script adds an accessible
+   error summary, inline messages, and a simulated success state.
+   Wire the <form action> to a real endpoint (Formspree, Netlify Forms, an API)
+   to go live — the field names are ready. */
+---
+
+<form class="cform" novalidate data-contact-form action="#" method="post">
+  <div class="cform__status" data-status role="status" aria-live="polite"></div>
+
+  <div class="cform__summary" data-error-summary hidden tabindex="-1" role="alert">
+    <h2 class="cform__summary-title">Please fix the following:</h2>
+    <ul data-error-list></ul>
+  </div>
+
+  <div class="cform__grid">
+    <p class="field">
+      <label for="cf-name">Full name <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required
+        aria-required="true" />
+      <span class="field__error" id="cf-name-error" hidden></span>
+    </p>
+
+    <p class="field">
+      <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required
+        aria-required="true" aria-describedby="cf-email-hint" />
+      <span class="field__hint" id="cf-email-hint">We’ll only use this to reply to you.</span>
+      <span class="field__error" id="cf-email-error" hidden></span>
+    </p>
+
+    <p class="field">
+      <label for="cf-phone">Phone <span class="field__optional">(optional)</span></label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel"
+        aria-describedby="cf-phone-hint" />
+      <span class="field__hint" id="cf-phone-hint">Prefer not to call? Leave this blank — email works too.</span>
+    </p>
+
+    <p class="field">
+      <label for="cf-type">Project type</label>
+      <select id="cf-type" name="project_type">
+        <option value="">Select one…</option>
+        <option>Residential — New Construction</option>
+        <option>Residential — Renovation</option>
+        <option>Outdoor Living</option>
+        <option>Commercial</option>
+        <option>Not sure yet</option>
+      </select>
+    </p>
+  </div>
+
+  <fieldset class="field cform__fieldset">
+    <legend>Preferred way to reach you</legend>
+    <span class="cform__radios">
+      <label class="radio"><input type="radio" name="contact_method" value="email" checked /> Email</label>
+      <label class="radio"><input type="radio" name="contact_method" value="phone" /> Phone</label>
+      <label class="radio"><input type="radio" name="contact_method" value="text" /> Text message</label>
+    </span>
+  </fieldset>
+
+  <p class="field">
+    <label for="cf-message">Tell us about your project <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="cf-message" name="message" rows="5" required aria-required="true"
+      aria-describedby="cf-message-hint"></textarea>
+    <span class="field__hint" id="cf-message-hint">Location, timeline, scope — whatever helps us understand the vision.</span>
+    <span class="field__error" id="cf-message-error" hidden></span>
+  </p>
+
+  <p class="field field--check">
+    <label class="checkbox">
+      <input type="checkbox" name="consent" value="yes" required aria-required="true"
+        aria-describedby="cf-consent-error" />
+      <span>I agree to be contacted about my inquiry. <span class="req" aria-hidden="true">*</span></span>
+    </label>
+    <span class="field__error" id="cf-consent-error" hidden></span>
+  </p>
+
+  <button class="btn btn--accent" type="submit">Send message</button>
+  <p class="cform__foot">
+    Fields marked <span class="req" aria-hidden="true">*</span
+    ><span class="visually-hidden">with an asterisk</span> are required.
+  </p>
+</form>
+
+<style>
+  .cform {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    max-width: 42rem;
+  }
+  .cform__grid {
+    display: grid;
+    gap: var(--space-m);
+  }
+  @media (min-width: 40em) {
+    .cform__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+  }
+  .field label {
+    font-weight: var(--weight-semibold);
+  }
+  .req {
+    color: var(--color-accent-strong);
+  }
+  .field__optional,
+  .field__hint {
+    font-weight: var(--weight-regular);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--focus-ring);
+  }
+  [aria-invalid='true'] {
+    border-color: #b3261e;
+    background: #fdf2f1;
+  }
+  .field__error {
+    color: #8f1d16;
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
+  }
+  .cform__fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-s) var(--space-m) var(--space-m);
+  }
+  .cform__fieldset legend {
+    font-weight: var(--weight-semibold);
+    padding-inline: 0.4rem;
+  }
+  .cform__radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin-top: var(--space-2xs);
+  }
+  .radio,
+  .checkbox {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-weight: var(--weight-regular);
+  }
+  .radio input,
+  .checkbox input {
+    width: auto;
+    margin-top: 0.2rem;
+  }
+  .field--check {
+    gap: 0.5rem;
+  }
+  .cform__summary {
+    border: 1px solid #b3261e;
+    background: #fdf2f1;
+    border-radius: var(--radius-md);
+    padding: var(--space-s) var(--space-m);
+  }
+  .cform__summary-title {
+    font-size: var(--step-1);
+    color: #8f1d16;
+    margin-bottom: var(--space-2xs);
+  }
+  .cform__summary ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .cform__summary a {
+    color: #8f1d16;
+  }
+  .cform__status:not(:empty) {
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+    border-radius: var(--radius-md);
+    padding: var(--space-s) var(--space-m);
+    font-weight: var(--weight-medium);
+  }
+  .cform__foot {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
+    const list = form.querySelector<HTMLUListElement>('[data-error-list]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+
+    const messages: Record<string, (el: HTMLInputElement) => string> = {
+      valueMissing: () => 'This field is required.',
+      typeMismatch: (el) =>
+        el.type === 'email' ? 'Enter a valid email address.' : 'Enter a valid value.',
+    };
+
+    function messageFor(el: HTMLInputElement) {
+      const v = el.validity;
+      if (v.valueMissing) return messages.valueMissing(el);
+      if (v.typeMismatch) return messages.typeMismatch(el);
+      return el.validationMessage;
+    }
+
+    function errorNode(el: HTMLInputElement) {
+      const id = `${el.id || el.name}-error`;
+      return form!.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+    }
+
+    function clearError(el: HTMLInputElement) {
+      el.removeAttribute('aria-invalid');
+      const node = errorNode(el);
+      if (node) {
+        node.hidden = true;
+        node.textContent = '';
+      }
+    }
+
+    function labelText(el: HTMLInputElement) {
+      const lbl = form!.querySelector(`label[for="${el.id}"]`);
+      if (lbl) return lbl.textContent!.replace('*', '').trim();
+      const legend = el.closest('fieldset')?.querySelector('legend');
+      return legend?.textContent?.trim() || el.name;
+    }
+
+    form.addEventListener('submit', (e) => {
+      const fields = Array.from(
+        form.querySelectorAll<HTMLInputElement>('input, select, textarea')
+      );
+      const invalid: HTMLInputElement[] = [];
+      list.innerHTML = '';
+
+      fields.forEach((el) => {
+        clearError(el);
+        if (!el.checkValidity()) {
+          invalid.push(el);
+          el.setAttribute('aria-invalid', 'true');
+          const node = errorNode(el);
+          const msg = messageFor(el);
+          if (node) {
+            node.textContent = msg;
+            node.hidden = false;
+            const describedBy = (el.getAttribute('aria-describedby') || '')
+              .split(' ')
+              .filter(Boolean);
+            if (!describedBy.includes(node.id)) {
+              el.setAttribute('aria-describedby', [...describedBy, node.id].join(' '));
+            }
+          }
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `#${el.id}`;
+          link.textContent = `${labelText(el)}: ${msg}`;
+          link.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            el.focus();
+          });
+          li.appendChild(link);
+          list.appendChild(li);
+        }
+      });
+
+      if (invalid.length) {
+        e.preventDefault();
+        summary.hidden = false;
+        summary.focus();
+        status.textContent = '';
+      } else {
+        e.preventDefault(); // remove when a real endpoint is wired up
+        summary.hidden = true;
+        status.textContent =
+          'Thank you — your message has been sent. We’ll be in touch within two business days.';
+        form.reset();
+      }
+    });
+
+    // Clear a field's error as soon as the user corrects it.
+    form.addEventListener('input', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) clearError(el);
+    });
+  }
+</script>

@@ -1,0 +1,465 @@
+---
+import { nav, site } from '../data/site';
+import { u, stripBase } from '../lib/url';
+
+/** Normalize to a trailing-slash path for reliable active-state matching. */
+function norm(p: string) {
+  if (!p.startsWith('/')) p = '/' + p;
+  if (!p.endsWith('/')) p = p + '/';
+  return p;
+}
+const current = norm(stripBase(Astro.url.pathname));
+
+function slug(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={u('/')} aria-label={`${site.name} — home`}>
+      <img class="brand-logo" src={u('/NuDesign.svg')} alt="" width="464" height="230" />
+      <span class="visually-hidden">{site.name} — home</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          nav.map((item) => {
+            const isActive = current === norm(item.href);
+            const hasChildren = !!item.children?.length;
+            const inSection = hasChildren && current.startsWith(norm(item.href));
+            const submenuId = `submenu-${slug(item.label)}`;
+            return (
+              <li class:list={['nav-item', { 'has-children': hasChildren }]}>
+                <a
+                  class:list={['nav-link', { 'is-section': inSection }]}
+                  href={u(item.href)}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+                {hasChildren && (
+                  <>
+                    <button
+                      class="nav-disclosure"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls={submenuId}
+                    >
+                      <span class="visually-hidden">{`Show ${item.label} submenu`}</span>
+                      <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                    <ul class="submenu" id={submenuId} hidden>
+                      {item.children!.map((child) => (
+                        <li>
+                          <a
+                            class="submenu-link"
+                            href={u(child.href)}
+                            aria-current={current === norm(child.href) ? 'page' : undefined}
+                          >
+                            <span class="submenu-link__label">{child.label}</span>
+                            {child.description && (
+                              <span class="submenu-link__desc">{child.description}</span>
+                            )}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--color-white) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    min-height: 4.5rem;
+  }
+
+  /* ---- Brand ---- */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--color-ink);
+    flex-shrink: 0;
+  }
+  .brand-logo {
+    width: auto;
+    height: clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem);
+  }
+
+  /* ---- Mobile toggle (hidden on desktop) ---- */
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.8rem;
+    font-weight: var(--weight-semibold);
+    font-size: var(--step--1);
+  }
+  .nav-toggle__bars {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 18px;
+    height: 12px;
+  }
+  .nav-toggle__bars span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--color-ink);
+    transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+  }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__bars span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__bars span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__bars span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  /* ---- Nav list ---- */
+  .nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .nav-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+  }
+  .nav-link.is-section,
+  .nav-link[aria-current='page'] {
+    color: var(--color-accent-strong);
+  }
+  .submenu-link {
+    text-decoration: none;
+    color: var(--color-ink);
+    display: block;
+  }
+  .submenu-link[aria-current='page'] .submenu-link__label {
+    color: var(--color-accent-strong);
+  }
+  .chevron {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* =====================================================================
+     MOBILE (default, < 64em): off-canvas disclosure menu
+     ===================================================================== */
+  @media (max-width: 63.99em) {
+    .primary-nav {
+      position: fixed;
+      inset: 4.5rem 0 0 0;
+      background: var(--color-white);
+      border-top: 1px solid var(--border);
+      padding: var(--space-m) var(--container-pad) var(--space-2xl);
+      overflow-y: auto;
+      transform: translateY(-8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--dur-med) var(--ease-out),
+        transform var(--dur-med) var(--ease-out),
+        visibility var(--dur-med);
+    }
+    .primary-nav.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .nav-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-item.has-children {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: stretch;
+    }
+    .nav-link {
+      padding: var(--space-s) 0;
+      font-size: var(--step-1);
+    }
+    .nav-disclosure {
+      background: transparent;
+      border: 0;
+      padding: 0 0.5rem;
+      color: var(--color-ink);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-disclosure[aria-expanded='true'] .chevron {
+      transform: rotate(180deg);
+    }
+    .chevron {
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .submenu {
+      grid-column: 1 / -1;
+      list-style: none;
+      margin: 0 0 var(--space-s);
+      padding: 0 0 var(--space-2xs) var(--space-s);
+      border-left: 2px solid var(--color-accent);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+    .submenu-link {
+      padding: var(--space-2xs) 0;
+    }
+    .submenu-link__label {
+      font-weight: var(--weight-medium);
+    }
+    .submenu-link__desc {
+      display: block;
+      font-size: var(--step--1);
+      color: var(--text-muted);
+    }
+  }
+
+  /* =====================================================================
+     DESKTOP (>= 64em): horizontal bar with dropdown panels
+     ===================================================================== */
+  @media (min-width: 64em) {
+    .nav-toggle {
+      display: none;
+    }
+    .primary-nav {
+      display: block;
+    }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-item.has-children {
+      display: flex;
+      align-items: center;
+    }
+    .nav-link {
+      padding: 0.5rem 0.4rem;
+      border-radius: var(--radius-sm);
+    }
+    .nav-disclosure {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      padding: 0.35rem 0.2rem;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+    }
+    .nav-disclosure[aria-expanded='true'] .chevron {
+      transform: rotate(180deg);
+    }
+    .chevron {
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .submenu {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: -0.5rem;
+      min-width: 20rem;
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem;
+      background: var(--color-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    /* Small connector so pointer can travel into the panel without closing */
+    .submenu::before {
+      content: '';
+      position: absolute;
+      top: -0.6rem;
+      left: 0;
+      right: 0;
+      height: 0.6rem;
+    }
+    .submenu-link {
+      padding: 0.6rem 0.7rem;
+      border-radius: var(--radius-md);
+    }
+    .submenu-link:hover {
+      background: var(--color-cloud);
+    }
+    .submenu-link__label {
+      display: block;
+      font-weight: var(--weight-semibold);
+      font-size: var(--step-0);
+    }
+    .submenu-link__desc {
+      display: block;
+      font-size: var(--step--1);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  }
+</style>
+
+<script>
+  const DESKTOP = window.matchMedia('(min-width: 64em)');
+  const header = document.querySelector('.site-header')!;
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  const primaryNav = document.getElementById('primary-nav')!;
+  const items = Array.from(
+    document.querySelectorAll<HTMLLIElement>('.nav-item.has-children')
+  );
+
+  /* ---------- helpers ---------- */
+  function getParts(li: HTMLElement) {
+    return {
+      disclosure: li.querySelector<HTMLButtonElement>('.nav-disclosure')!,
+      submenu: li.querySelector<HTMLUListElement>('.submenu')!,
+    };
+  }
+
+  function openSubmenu(li: HTMLElement) {
+    const { disclosure, submenu } = getParts(li);
+    disclosure.setAttribute('aria-expanded', 'true');
+    submenu.hidden = false;
+  }
+  function closeSubmenu(li: HTMLElement) {
+    const { disclosure, submenu } = getParts(li);
+    disclosure.setAttribute('aria-expanded', 'false');
+    submenu.hidden = true;
+  }
+  function closeAllSubmenus(except?: HTMLElement) {
+    items.forEach((li) => {
+      if (li !== except) closeSubmenu(li);
+    });
+  }
+  function isOpen(li: HTMLElement) {
+    return getParts(li).disclosure.getAttribute('aria-expanded') === 'true';
+  }
+
+  /* ---------- per-item wiring ---------- */
+  items.forEach((li) => {
+    const { disclosure, submenu } = getParts(li);
+
+    disclosure.addEventListener('click', () => {
+      if (isOpen(li)) {
+        closeSubmenu(li);
+      } else {
+        closeAllSubmenus(li);
+        openSubmenu(li);
+      }
+    });
+
+    // Desktop: open on hover, open on keyboard focus entering the item.
+    li.addEventListener('pointerenter', () => {
+      if (DESKTOP.matches) {
+        closeAllSubmenus(li);
+        openSubmenu(li);
+      }
+    });
+    li.addEventListener('pointerleave', () => {
+      if (DESKTOP.matches) closeSubmenu(li);
+    });
+    li.addEventListener('focusin', () => {
+      if (DESKTOP.matches) {
+        closeAllSubmenus(li);
+        openSubmenu(li);
+      }
+    });
+    li.addEventListener('focusout', (e) => {
+      if (DESKTOP.matches && !li.contains(e.relatedTarget as Node)) {
+        closeSubmenu(li);
+      }
+    });
+
+    // Escape closes the submenu and returns focus to its disclosure button.
+    submenu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSubmenu(li);
+        disclosure.focus();
+      }
+    });
+    disclosure.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSubmenu(li);
+    });
+  });
+
+  /* ---------- mobile toggle ---------- */
+  function setMenu(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open));
+    primaryNav.classList.toggle('is-open', open);
+    document.body.style.overflow = open && !DESKTOP.matches ? 'hidden' : '';
+  }
+  toggle.addEventListener('click', () => {
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // Close the mobile menu when a destination link is chosen.
+  primaryNav.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest('a');
+    if (link && !DESKTOP.matches) setMenu(false);
+  });
+
+  // Global Escape closes the mobile menu.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  // Click outside closes any open desktop dropdown.
+  document.addEventListener('click', (e) => {
+    if (DESKTOP.matches && !header.contains(e.target as Node)) closeAllSubmenus();
+  });
+
+  // Reset state cleanly when crossing the desktop/mobile boundary.
+  DESKTOP.addEventListener('change', () => {
+    setMenu(false);
+    closeAllSubmenus();
+    document.body.style.overflow = '';
+  });
+</script>

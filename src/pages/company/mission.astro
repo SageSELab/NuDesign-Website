@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { values } from '../../data/content';
+
+const crumbs = [{ label: 'Our Company', href: '/company/' }, { label: 'Mission Statement' }];
+---
+
+<BaseLayout title="Mission Statement" description="Do what’s right, do it right, and do it right now — the mission that guides every NuDesign project." path="/company/mission/">
+  <PageHero
+    eyebrow="Our Company"
+    title="Mission Statement"
+    lede="Whether it is residential or commercial, a custom home or a renovation, NuDesign Builders strives to make every project a true collaboration of superior customer service and attention to detail — from the initial design stage through the final coat of paint."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container--narrow container stack stack--l">
+      <blockquote class="pull">
+        “Do what’s right, do it right, and do it right now.”
+      </blockquote>
+      <p>
+        NuDesign Builders was formed in 2007 with a goal to step outside the box of
+        traditional construction companies by leveraging fresh and innovative ideas.
+        Emerging with our seasoned builders and trusted partnerships in Central
+        Florida, we created a client-centered business model focused on the
+        design/build of residential and commercial property — something we felt was
+        lacking in the industry.
+      </p>
+      <p>
+        Every day, we strive to stay current with the latest trends, techniques,
+        methods, and materials to offer the best results possible. We work
+        hand-in-hand with our clients and never lose sight of the value of humility,
+        introspection, openness, and great communication. We are fully licensed and
+        insured — including Workers’ Comp — and guarantee complete customer
+        satisfaction from the start to the finish of every project we take on.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container stack stack--l">
+      <div class="section-head">
+        <span class="eyebrow">What we stand for</span>
+        <h2>Four principles, on every project.</h2>
+      </div>
+      <div class="grid grid--2 grid--4">
+        {
+          values.map((v) => (
+            <div class="principle">
+              <h3>{v.title}</h3>
+              <p>{v.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .section-head {
+    max-width: 40rem;
+  }
+  .section-head .eyebrow {
+    margin-bottom: var(--space-2xs);
+  }
+  .pull {
+    margin: 0;
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--color-accent);
+    font-size: var(--step-2);
+    line-height: var(--leading-snug);
+    color: var(--color-ink);
+  }
+  .principle {
+    border-top: 2px solid var(--color-accent);
+    padding-top: var(--space-s);
+  }
+  .principle h3 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-3xs);
+  }
+  .principle p {
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import SectionLanding from '../../components/SectionLanding.astro';
+import Stats from '../../components/Stats.astro';
+import { stats } from '../../data/content';
+---
+
+<SectionLanding
+  sectionHref="/company/"
+  eyebrow="Our Company"
+  title="Our Company"
+  lede="A design/build firm of architects, project managers, and trusted craftspeople — accountable to one standard on every project."
+  intro="Since 2007, we’ve believed that better buildings come from keeping design and construction together. Get to know the people, principles, and record behind NuDesign Builders."
+  images={{
+    '/company/mission/': '/images/projects/living-room.jpg',
+    '/company/team/': '/images/projects/kitchen-and-living.jpg',
+    '/company/testimonials/': '/images/projects/home-living-pool.jpg',
+    '/company/awards/': '/images/projects/home-thornton-park.jpg',
+    '/company/giving-back/': '/images/projects/outdoor-living.jpg',
+  }}
+>
+  <section class="section section--tight section--alt">
+    <div class="container">
+      <Stats items={stats} />
+    </div>
+  </section>
+</SectionLanding>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  detail?: string;
+}
+const { quote, name, detail } = Astro.props;
+---
+
+<figure class="testimonial">
+  <blockquote class="testimonial__quote">
+    <p>{quote}</p>
+  </blockquote>
+  <figcaption class="testimonial__cite">
+    <span class="testimonial__name">{name}</span>
+    {detail && <span class="testimonial__detail">{detail}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .testimonial {
+    margin: 0;
+    background: var(--color-white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    height: 100%;
+  }
+  .testimonial__quote {
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+    color: var(--color-ink);
+  }
+  .testimonial__quote p::before {
+    content: '\201C';
+  }
+  .testimonial__quote p::after {
+    content: '\201D';
+  }
+  .testimonial__cite {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+  }
+  .testimonial__name {
+    font-weight: var(--weight-semibold);
+  }
+  .testimonial__detail {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+</style>

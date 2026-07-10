@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { givingPartners } from '../../data/content';
+
+const crumbs = [{ label: 'Our Company', href: '/company/' }, { label: 'Giving Back' }];
+---
+
+<BaseLayout title="Giving Back" description="At NuDesign Builders we feel fortunate, and we strive to give back — in our community, around the world, and to our team." path="/company/giving-back/">
+  <PageHero
+    eyebrow="Our Company"
+    title="Giving Back"
+    lede="At NuDesign Builders, we feel incredibly fortunate — and we strive to give back the many blessings we’ve experienced, in our personal lives and our professional one."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container--narrow container stack">
+      <p class="lede">
+        Whether it’s serving at a local church, riding motorcycles in a charity poker
+        run, or traveling to the Amazon to work on construction projects, Brad and
+        Kimberly strive to help others. We hire quality individuals who are not only
+        good at their job but also good people in the community and at home — we feel
+        that makes for a stronger company, now and for years to come.
+      </p>
+    </div>
+  </section>
+
+  <section class="section--tight section--alt">
+    <div class="container">
+      <ul class="partners" role="list">
+        {
+          givingPartners.map((p) => (
+            <li class="partner">
+              <h2 class="partner__name">{p.name}</h2>
+              <p>{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTA
+    title="Building something for good?"
+    text="If you’re involved with a charity locally or internationally that could use some help, don’t hesitate to let us know — you might just find yourself in the middle of the Amazon jungle next to your builder."
+    primaryLabel="Reach out"
+    primaryHref="/contact/"
+    secondaryLabel="Read our mission"
+    secondaryHref="/company/mission/"
+  />
+</BaseLayout>
+
+<style>
+  .partners {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40em) {
+    .partners {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .partner {
+    background: var(--color-white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+  }
+  .partner__name {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-2xs);
+  }
+  .partner p {
+    color: var(--text-muted);
+  }
+</style>

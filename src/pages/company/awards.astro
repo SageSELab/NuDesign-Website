@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { u } from '../../lib/url';
+import { auroraAwards, recognition } from '../../data/content';
+
+const crumbs = [{ label: 'Our Company', href: '/company/' }, { label: 'Awards' }];
+---
+
+<BaseLayout title="Awards" description="NuDesign Builders is a multiple Aurora Award winner, with press recognition for founder Brad Fess." path="/company/awards/">
+  <PageHero
+    eyebrow="Our Company"
+    title="Awards & Recognition"
+    lede="We don’t build for trophies — but we’re proud when our work, and our team, are recognized by peers and the press."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container--narrow container">
+      <div class="award-feature">
+        <img
+          class="award-feature__badge"
+          src={u('/images/brand/aurora-award-2013.jpg')}
+          alt="Aurora Award Winner 2013 emblem"
+          width="273"
+          height="363"
+          loading="eager"
+        />
+        <div>
+          <span class="eyebrow">Featured recognition</span>
+          <h2 class="award-feature__title">Multiple Aurora Award Winner</h2>
+          <p>
+            NuDesign Builders is a multiple Aurora Award winner — regional recognition from
+            the Southeast Building Conference celebrating excellence in design and construction.
+          </p>
+        </div>
+      </div>
+
+      <div class="award-group">
+        <h2 class="award-group__title">Aurora Award wins</h2>
+        <ul class="award-list" role="list">
+          {auroraAwards.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+
+      <div class="award-group">
+        <h2 class="award-group__title">Recognition &amp; press</h2>
+        <ul class="awards" role="list">
+          {
+            recognition.map((a) => (
+              <li class="award">
+                <div class="award__body">
+                  <h3 class="award__title">{a.title}</h3>
+                  <p class="award__org">{a.org}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .award-feature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-l);
+    margin-bottom: var(--space-2xl);
+    background: var(--color-cloud);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .award-feature__badge {
+    width: 120px;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+  .award-feature > div {
+    flex: 1;
+    min-width: 15rem;
+  }
+  .award-feature__title {
+    font-size: var(--step-2);
+    margin: var(--space-3xs) 0 var(--space-2xs);
+  }
+  .award-feature p {
+    color: var(--text-muted);
+  }
+  .award-group + .award-group {
+    margin-top: var(--space-2xl);
+  }
+  .award-group__title {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+  .award-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+  }
+  .award-list li {
+    position: relative;
+    padding-left: 2rem;
+    font-size: var(--step-1);
+    font-weight: var(--weight-medium);
+  }
+  .award-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.7rem;
+    height: 0.7rem;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  .awards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  .award {
+    padding: var(--space-m) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .award__title {
+    font-size: var(--step-1);
+  }
+  .award__org {
+    color: var(--text-muted);
+    margin-top: var(--space-3xs);
+  }
+</style>

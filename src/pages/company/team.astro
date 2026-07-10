@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import CTA from '../../components/CTA.astro';
+import { team } from '../../data/content';
+
+const crumbs = [{ label: 'Our Company', href: '/company/' }, { label: 'Meet the Team' }];
+---
+
+<BaseLayout title="Meet the Team" description="The architects, project leads, and craftspeople behind NuDesign Builders." path="/company/team/">
+  <PageHero
+    eyebrow="Our Company"
+    title="Meet the Team"
+    lede="Architects, project leads, and salaried craftspeople who’ll see your project through — the same faces from first sketch to final walkthrough."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container">
+      <ul class="team" role="list">
+        {
+          team.map((m, i) => (
+            <li class="member">
+              <div class="member__photo">
+                <Photo src={m.img} alt={`Portrait of ${m.name}, ${m.role} at NuDesign Builders`} ratio="4 / 5" position="top" />
+              </div>
+              <div class="member__body">
+                <h2 class="member__name">{m.name}</h2>
+                <p class="member__role">{m.role}</p>
+                <p class="member__bio">{m.bio}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTA
+    title="Want to join the team?"
+    text="We’re always glad to hear from talented designers and craftspeople who care about doing things right."
+    primaryLabel="Get in touch"
+    primaryHref="/contact/"
+    secondaryLabel="See our work"
+    secondaryHref="/residential/gallery/"
+  />
+</BaseLayout>
+
+<style>
+  .team {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40em) {
+    .team {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64em) {
+    .team {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .member__photo {
+    max-width: 12rem;
+  }
+  .member__name {
+    font-size: var(--step-1);
+    margin-top: var(--space-s);
+  }
+  .member__role {
+    color: var(--color-accent-strong);
+    font-weight: var(--weight-semibold);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    margin-top: var(--space-3xs);
+  }
+  .member__bio {
+    color: var(--text-muted);
+    margin-top: var(--space-2xs);
+  }
+</style>

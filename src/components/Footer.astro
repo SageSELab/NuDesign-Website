@@ -1,0 +1,189 @@
+---
+import { nav, site } from '../data/site';
+import { u } from '../lib/url';
+const year = 2026; // build-time constant; update annually or wire to build date
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">
+        <span class="footer-logo__main">NuDesign</span>
+        <span class="footer-logo__sub">Builders</span>
+      </span>
+      <p class="footer-tag">{site.tagline}</p>
+      <address class="footer-contact">
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a href={site.phoneHref}>{site.phone}</a><br />
+        <span>{site.address.street}</span><br />
+        <span>{site.address.city}, {site.address.region} {site.address.zip}</span>
+      </address>
+      <ul class="footer-social">
+        {
+          site.social.map((s) => (
+            <li>
+              <a href={s.href} rel="noopener noreferrer" target="_blank">
+                {s.label}
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <ul class="footer-cols">
+        {
+          nav.map((item) => (
+            <li class="footer-col">
+              <h2 class="footer-heading">
+                <a href={u(item.href)}>{item.label}</a>
+              </h2>
+              {item.children && (
+                <ul class="footer-sublist">
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={u(child.href)}>{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {year} {site.name}. All rights reserved.</p>
+    <p class="footer-legal">
+      Built to WCAG 2.1 AA. <a href={u('/contact/')}>Accessibility feedback welcome.</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-ink);
+    color: var(--text-muted-on-inverse);
+    padding-block: var(--space-2xl) var(--space-l);
+    margin-top: var(--space-3xl);
+  }
+  .footer-grid {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+  @media (min-width: 64em) {
+    .footer-grid {
+      grid-template-columns: minmax(16rem, 1fr) 2fr;
+    }
+  }
+
+  .footer-logo__main {
+    font-weight: var(--weight-bold);
+    font-size: 1.4rem;
+    color: var(--color-white);
+    letter-spacing: var(--tracking-tight);
+  }
+  .footer-logo__sub {
+    font-size: 0.7rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-left: 0.4rem;
+  }
+  .footer-tag {
+    margin-top: var(--space-s);
+    max-width: 26ch;
+    color: var(--text-muted-on-inverse);
+  }
+  .footer-contact {
+    margin-top: var(--space-m);
+    font-style: normal;
+    line-height: 1.9;
+  }
+  .footer-contact a {
+    color: var(--color-white);
+  }
+  .footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-m);
+  }
+  .footer-social a {
+    color: var(--text-on-inverse);
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .footer-social a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .footer-cols {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 48em) {
+    .footer-cols {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 64em) {
+    .footer-cols {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .footer-heading {
+    font-size: var(--step-0);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+    margin-bottom: var(--space-2xs);
+  }
+  .footer-heading a {
+    color: var(--color-white);
+    text-decoration: none;
+  }
+  .footer-sublist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+  .footer-sublist a {
+    color: var(--text-muted-on-inverse);
+    text-decoration: none;
+    font-size: var(--step--1);
+  }
+  .footer-sublist a:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-l);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: var(--step--1);
+  }
+  .footer-legal a {
+    color: var(--text-on-inverse);
+  }
+</style>

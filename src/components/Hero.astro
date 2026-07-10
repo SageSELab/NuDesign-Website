@@ -1,0 +1,73 @@
+---
+import { u } from '../lib/url';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  /** Decorative background photo. */
+  bgSrc?: string;
+}
+const { eyebrow, title, lede, bgSrc = '/images/projects/home-living-pool.jpg' } = Astro.props;
+---
+
+<section class="hero section--inverse">
+  <div class="hero__bg" aria-hidden="true">
+    <img src={u(bgSrc)} alt="" loading="eager" decoding="async" />
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content stack stack--l">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {lede && <p class="lede hero__lede">{lede}</p>}
+      <div class="hero__actions">
+        <a class="btn btn--accent" href={u('/contact/')}>Start your project</a>
+        <a class="btn btn--outline" href={u('/residential/gallery/')}>View our work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(4rem, 3rem + 10vw, 9rem);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: 0.5;
+  }
+  .hero__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero::after {
+    /* gradient scrim for text legibility over the art */
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      100deg,
+      var(--color-ink) 30%,
+      color-mix(in srgb, var(--color-ink) 78%, transparent) 100%
+    );
+  }
+  .hero__content {
+    max-width: 40rem;
+  }
+  .hero__lede {
+    max-width: 34rem;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-s);
+  }
+</style>

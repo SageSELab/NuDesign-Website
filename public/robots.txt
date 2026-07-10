@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sageselab.github.io/NuDesign-Website/sitemap.xml

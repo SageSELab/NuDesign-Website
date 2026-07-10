@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Feature from '../../components/Feature.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import CTA from '../../components/CTA.astro';
+
+const crumbs = [{ label: 'Our Residential', href: '/residential/' }, { label: 'New Construction' }];
+const included = [
+  'A full spectrum of design/build services, under one roof',
+  'In-house architectural design and construction documents',
+  'Site evaluation, permitting, and engineering coordination',
+  'A qualified team that is fully licensed and insured',
+  'Guidance on current trends — for today and your future',
+  'Clear, constant communication and a satisfaction guarantee',
+];
+const transcript = [
+  { speaker: 'Danny Vaughn, Architectural Designer', text: 'A custom home starts with your family — how you live day to day, and how the space needs to work for your future, not just today.' },
+  { speaker: 'Brad Fess, President', text: 'Because design and build sit together here, what gets drawn is what actually gets built. Communication is the key to superior design and quality construction.' },
+  { speaker: 'Danny Vaughn', text: 'Together we work toward the same goal, always keeping each other’s best interests at heart.' },
+];
+---
+
+<BaseLayout title="New Construction" description="Custom home building from the ground up — design-led, transparently priced, built to last." path="/residential/new-construction/">
+  <PageHero
+    eyebrow="Our Residential"
+    title="New Construction"
+    lede="A custom home, designed around your site and the way you live — and built by the same team that designed it."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container">
+      <Feature
+        eyebrow="Ground up"
+        title="From bare site to the place you belong"
+        imageAlt="Two-story custom home with a brick-and-stucco facade and an arched entry"
+        src="/images/projects/home-exterior-front.jpg"
+      >
+        <p>
+          NuDesign Builders believes that we are not just building a house — but a
+          home for your family. As a leader in residential construction, we offer a
+          full spectrum of design/build services and are qualified and licensed to
+          meet all your needs.
+        </p>
+        <p>
+          Our team stays informed of all current trends to help you make the right
+          choice — not just for today, but for your future as well. We understand
+          that communication is the key to achieving superior design and quality
+          construction, and together we work toward the same goal while always
+          keeping each other’s best interests at heart.
+        </p>
+      </Feature>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container feature-2col">
+      <div class="stack">
+        <span class="eyebrow">What’s included</span>
+        <h2>Everything, under one roof.</h2>
+        <p class="lede">A design-build contract that covers the whole journey.</p>
+      </div>
+      <ul class="checklist" role="list">
+        {included.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow" style="max-width:52rem;">
+      <div class="stack" style="margin-bottom:var(--space-l);">
+        <span class="eyebrow">Watch</span>
+        <h2>How a custom home comes together</h2>
+      </div>
+      <VideoEmbed
+        title="Inside a NuDesign custom build"
+        posterAlt="Open living and dining room with a fireplace and French doors leading to the pool"
+        posterSrc="/images/projects/home-living-pool.jpg"
+        transcript={transcript}
+      />
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .feature-2col {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  @media (min-width: 56em) {
+    .feature-2col {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+  }
+  .checklist li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--color-accent-soft);
+    border: 2px solid var(--color-accent);
+  }
+  .checklist li::after {
+    content: '';
+    position: absolute;
+    left: 0.36rem;
+    top: 0.4em;
+    width: 0.42rem;
+    height: 0.22rem;
+    border-left: 2px solid var(--color-accent-strong);
+    border-bottom: 2px solid var(--color-accent-strong);
+    transform: rotate(-45deg);
+  }
+</style>

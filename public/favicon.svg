@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NuDesign Builders">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fd4046"/>
+      <stop offset="0.55" stop-color="#a3383d"/>
+      <stop offset="1" stop-color="#333333"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5a5a5"/>
+      <stop offset="1" stop-color="#111111"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="8" fill="#ffffff"/>
+  <!-- Two offset squares echoing the NuDesign brand mark -->
+  <rect x="10" y="9" width="28" height="28" fill="url(#red)"/>
+  <rect x="26" y="27" width="28" height="28" fill="url(#gray)"/>
+</svg>

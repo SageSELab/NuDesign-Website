@@ -1,0 +1,79 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, lede, crumbs = [] } = Astro.props;
+import { u } from '../lib/url';
+---
+
+<section class="page-hero">
+  <div class="container stack">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <a href={u('/')}>Home</a>
+            </li>
+            {crumbs.map((c, i) => (
+              <li aria-current={i === crumbs.length - 1 ? 'page' : undefined}>
+                {c.href ? <a href={u(c.href)}>{c.label}</a> : <span>{c.label}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lede && <p class="lede page-hero__lede">{lede}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: var(--space-2xl) var(--space-l);
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(var(--color-white), var(--color-cloud));
+  }
+  .page-hero .stack {
+    --flow: var(--space-s);
+  }
+  .page-hero__lede {
+    max-width: 46rem;
+  }
+  .crumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    padding: 0;
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.6rem;
+    color: var(--color-concrete);
+  }
+  .crumbs a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+  .crumbs [aria-current='page'] {
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+  }
+</style>

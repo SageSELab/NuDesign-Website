@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { faqs } from '../../data/content';
+
+const crumbs = [{ label: 'Our Process', href: '/process/' }, { label: 'FAQ' }];
+
+// FAQPage structured data for richer search results
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout title="FAQ" description="Answers to common questions about working with NuDesign Builders — process, pricing, timelines, and accessibility." path="/process/faq/">
+  <PageHero
+    eyebrow="Our Process"
+    title="Frequently Asked Questions"
+    lede="Straight answers to the questions we hear most. Don’t see yours? We’re happy to talk it through."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container--narrow container">
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <CTA
+    title="Still have a question?"
+    text="Ask us anything — we’ll give you an honest, specific answer."
+    secondaryLabel="Read our mission"
+    secondaryHref="/company/mission/"
+  />
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BaseLayout>

@@ -1,0 +1,97 @@
+/* =========================================================================
+   NuDesign Builders — Design Tokens
+   Aesthetic: "Clean & architectural" — cool monochrome + one sharp accent.
+   SWAP PALETTE / TYPE / SCALE HERE and the whole site follows.
+   All text/background pairings below meet WCAG 2.1 AA contrast (4.5:1 body,
+   3:1 large text & UI) — verify again if you change values.
+   ========================================================================= */
+
+:root {
+  /* ---- Color: cool monochrome ramp (near-black → white) ---- */
+  --color-ink: #16181d;        /* primary text, near-black            */
+  --color-ink-soft: #2b2f36;   /* strong headings on light bg         */
+  --color-graphite: #565c66;   /* secondary text (5.9:1 on white)     */
+  --color-concrete: #7c828c;   /* muted labels on light (large only)  */
+  --color-mist: #c7ccd2;       /* subtle dividers on dark             */
+  --color-fog: #e4e6ea;        /* borders / hairlines                 */
+  --color-cloud: #f5f6f7;      /* alt section background              */
+  --color-paper: #fbfbfc;      /* base page background                */
+  --color-white: #ffffff;
+
+  /* ---- Accent: brand red (from the NuDesign logo) against cool grays ---- */
+  --color-accent: #d23b41;         /* brand accent (UI, large text — 4.7:1)*/
+  --color-accent-strong: #a3383d;  /* accent as body text on white (6.6:1) */
+  --color-accent-soft: #f8e6e6;    /* tinted accent background             */
+
+  /* ---- Semantic assignments (reference these in components) ---- */
+  --bg: var(--color-paper);
+  --bg-alt: var(--color-cloud);
+  --bg-inverse: var(--color-ink);
+  --text: var(--color-ink);
+  --text-muted: var(--color-graphite);
+  --text-on-inverse: #f2f3f5;         /* on --bg-inverse (13:1)          */
+  --text-muted-on-inverse: #b9bdc4;   /* muted on dark (5.2:1)           */
+  --border: var(--color-fog);
+  --border-strong: var(--color-mist);
+  --link: var(--color-accent-strong);
+  --link-hover: var(--color-ink);
+  --focus-ring: #2f6fed;              /* high-contrast focus outline     */
+
+  /* ---- Typography ---- */
+  /* Geometric-leaning system stack — robust, fast, no external fetch.
+     Swap to self-hosted Inter / Space Grotesk here to elevate further. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Fluid type scale (min → max via clamp). Base ~18px. */
+  --step--1: clamp(0.83rem, 0.79rem + 0.20vw, 0.94rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.11rem + 0.44vw, 1.5rem);
+  --step-2: clamp(1.44rem, 1.29rem + 0.75vw, 2rem);
+  --step-3: clamp(1.73rem, 1.49rem + 1.19vw, 2.66rem);
+  --step-4: clamp(2.07rem, 1.71rem + 1.8vw, 3.55rem);
+  --step-5: clamp(2.49rem, 1.95rem + 2.68vw, 4.74rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.12em;   /* eyebrow / overline labels */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Spacing scale (8px base, fluid where useful) ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: clamp(3rem, 2rem + 4vw, 5rem);
+  --space-3xl: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+
+  /* ---- Layout ---- */
+  --container-max: 76rem;      /* ~1216px content width */
+  --container-narrow: 46rem;   /* prose measure         */
+  --container-pad: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+
+  /* ---- Form / surfaces ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 2px rgba(20, 22, 26, 0.06);
+  --shadow-md: 0 6px 24px rgba(20, 22, 26, 0.08);
+  --shadow-lg: 0 18px 48px rgba(20, 22, 26, 0.12);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+  --dur-slow: 420ms;
+}

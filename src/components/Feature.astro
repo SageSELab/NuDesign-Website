@@ -1,0 +1,52 @@
+---
+import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  imageAlt: string;
+  kind?: 'exterior' | 'interior' | 'outdoor' | 'commercial' | 'portrait' | 'plan';
+  seed?: number;
+  /** Real photo path; falls back to the SVG placeholder when omitted. */
+  src?: string;
+  /** flip media to the right on wide screens */
+  reverse?: boolean;
+}
+const { eyebrow, title, imageAlt, kind = 'exterior', seed = 0, src, reverse = false } = Astro.props;
+---
+
+<div class:list={['feature', { 'feature--reverse': reverse }]}>
+  <div class="feature__media">
+    {src ? <Photo src={src} alt={imageAlt} ratio="4 / 3" /> : <Placeholder alt={imageAlt} kind={kind} seed={seed} ratio="4 / 3" />}
+  </div>
+  <div class="feature__body stack">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h3>{title}</h3>
+    <div class="feature__prose stack">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .feature {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 56em) {
+    .feature {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .feature--reverse .feature__media {
+      order: 2;
+    }
+  }
+  .feature__body {
+    --flow: var(--space-s);
+  }
+  .feature__prose {
+    color: var(--text-muted);
+    --flow: var(--space-s);
+  }
+</style>

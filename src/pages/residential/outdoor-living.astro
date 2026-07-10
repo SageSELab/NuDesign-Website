@@ -1,0 +1,44 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+---
+
+<ServicePage
+  eyebrow="Our Residential"
+  title="Outdoor Living"
+  lede="Decks, kitchens, terraces, and landscapes designed as true extensions of the home."
+  path="/residential/outdoor-living/"
+  crumbs={[{ label: 'Our Residential', href: '/residential/' }, { label: 'Outdoor Living' }]}
+  features={[
+    {
+      eyebrow: 'A true Florida lifestyle',
+      title: 'An extension of your living space',
+      imageAlt: 'Outdoor patio at dusk with a hot tub, paver decking, and lounge seating',
+      src: '/images/projects/outdoor-living.jpg',
+      paragraphs: [
+        'Many of our tradesmen are native Floridians and fully understand the desire for outdoor living. Properly planned, an outdoor living space becomes an extension of your interior space that can be used most of the year.',
+        'We ensure that your new space will provide ultimate relaxation and fun entertainment for all your family and friends.',
+      ],
+    },
+    {
+      eyebrow: 'Built for the elements',
+      title: 'Materials that age well outdoors',
+      imageAlt: 'Covered lanai with a brick fireplace and travertine floor overlooking a screened pool',
+      src: '/images/projects/home-lanai-fireplace.jpg',
+      paragraphs: [
+        'Outdoor work is unforgiving of shortcuts. We specify weather-appropriate materials, proper drainage, and detailing that keeps water where it belongs — so your investment looks good for years to come.',
+        'From shade structures to fire features and integrated lighting, we design the whole experience, not just the surface.',
+      ],
+    },
+  ]}
+  checklist={{
+    title: 'What we design & build outdoors',
+    items: [
+      'Decks, patios, and multi-level terraces',
+      'Outdoor kitchens, bars, and dining areas',
+      'Pergolas, pavilions, and shade structures',
+      'Fire pits, fireplaces, and integrated seating',
+      'Screened lanais and pool surrounds',
+      'Landscape lighting and low-voltage systems',
+    ],
+  }}
+/>

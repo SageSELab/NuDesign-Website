@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import CTA from '../../components/CTA.astro';
+import { commercialGallery } from '../../data/content';
+
+const crumbs = [{ label: 'Our Commercial', href: '/commercial/' }, { label: 'Gallery' }];
+---
+
+<BaseLayout title="Commercial Gallery" description="A portfolio of NuDesign Builders' commercial work — offices, retail, hospitality, and healthcare." path="/commercial/gallery/">
+  <PageHero
+    eyebrow="Our Commercial"
+    title="Commercial Gallery"
+    lede="Offices, retail, hospitality, and healthcare spaces we’ve delivered. Select any image to view it larger — every image includes a full text description."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container">
+      <Gallery items={commercialGallery} label="Commercial project gallery" />
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

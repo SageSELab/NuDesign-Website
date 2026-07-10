@@ -1,0 +1,142 @@
+---
+import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
+import { u } from '../lib/url';
+/* Accessible video block.
+   - When `src` is provided, renders a native <video> with a captions <track>.
+   - Always renders a visible, expandable text transcript (deaf/HoH support).
+   Pass real `src` + `captionsSrc` (a .vtt file) to go live. */
+interface TranscriptLine {
+  speaker?: string;
+  text: string;
+}
+interface Props {
+  title: string;
+  posterAlt: string;
+  posterSrc?: string;
+  src?: string;
+  captionsSrc?: string;
+  transcript: TranscriptLine[];
+  kind?: 'exterior' | 'interior' | 'outdoor' | 'commercial' | 'portrait' | 'plan';
+}
+const { title, posterAlt, posterSrc, src, captionsSrc, transcript, kind = 'interior' } = Astro.props;
+---
+
+<figure class="video">
+  <div class="video__frame">
+    {
+      src ? (
+        <video controls preload="metadata" aria-label={title}>
+          <source src={u(src)} type="video/mp4" />
+          {captionsSrc && (
+            <track kind="captions" src={u(captionsSrc)} srclang="en" label="English" default />
+          )}
+          <p>
+            Your browser does not support embedded video. The full transcript is available
+            below.
+          </p>
+        </video>
+      ) : (
+        <div class="video__placeholder">
+          {posterSrc ? <Photo src={posterSrc} alt={posterAlt} ratio="16 / 9" /> : <Placeholder alt={posterAlt} kind={kind} ratio="16 / 9" seed={3} />}
+          <span class="video__badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+            Video · captioned
+          </span>
+        </div>
+      )
+    }
+  </div>
+  <figcaption class="video__caption">
+    <p class="video__title">{title}</p>
+    <p class="video__note">Captions available in the player. Full transcript below.</p>
+  </figcaption>
+
+  <details class="video__transcript">
+    <summary>
+      <span>Read transcript</span>
+      <span class="visually-hidden"> for {title}</span>
+    </summary>
+    <div class="video__transcript-body">
+      {
+        transcript.map((line) => (
+          <p>
+            {line.speaker && <strong>{line.speaker}: </strong>}
+            {line.text}
+          </p>
+        ))
+      }
+    </div>
+  </details>
+</figure>
+
+<style>
+  .video {
+    margin: 0;
+    background: var(--color-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .video__frame {
+    position: relative;
+    background: var(--color-ink);
+  }
+  .video__frame video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .video__placeholder {
+    position: relative;
+  }
+  .video__placeholder :global(.ph),
+  .video__placeholder :global(.photo) {
+    border-radius: 0;
+  }
+  .video__badge {
+    position: absolute;
+    left: var(--space-s);
+    bottom: var(--space-s);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(22, 24, 29, 0.85);
+    color: var(--color-white);
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--radius-md);
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
+  }
+  .video__caption {
+    padding: var(--space-m) var(--space-m) 0;
+  }
+  .video__title {
+    font-weight: var(--weight-semibold);
+  }
+  .video__note {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+  .video__transcript {
+    padding: var(--space-s) var(--space-m) var(--space-m);
+  }
+  .video__transcript summary {
+    cursor: pointer;
+    font-weight: var(--weight-semibold);
+    color: var(--color-accent-strong);
+    padding: var(--space-2xs) 0;
+  }
+  .video__transcript-body {
+    margin-top: var(--space-s);
+    padding-left: var(--space-s);
+    border-left: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    color: var(--text-muted);
+    max-width: 68ch;
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+---
+
+<ServicePage
+  eyebrow="Our Residential"
+  title="Renovation"
+  lede="Reimagining the home you already love — more light, better flow, and finishes that will last."
+  path="/residential/renovation/"
+  crumbs={[{ label: 'Our Residential', href: '/residential/' }, { label: 'Renovation' }]}
+  features={[
+    {
+      eyebrow: 'Master suites, kitchens & additions',
+      title: 'Turning your dream into an everyday reality',
+      imageAlt: 'Renovated master bathroom with a wood double vanity, marble counters, and a soaking tub',
+      src: '/images/projects/master-bath.jpg',
+      paragraphs: [
+        'Whether we’re remodeling a master suite, expanding a kitchen, or building an addition, our skilled craftsmen will turn your dream into an everyday reality.',
+        'All successful renovations begin with a great design. Our in-house architectural department is available to help illustrate an accurate vision of your renovation before a single wall moves.',
+      ],
+    },
+    {
+      eyebrow: 'A smooth transition',
+      title: 'From your old space to your new one',
+      imageAlt: 'Warm traditional living room with a staircase and fireplace lit at dusk',
+      src: '/images/projects/living-room.jpg',
+      paragraphs: [
+        'We understand there are challenges in home renovations. Our trained experts help minimize the impact of living in a home that is under renovation, so daily life keeps running.',
+        'NuDesign Builders assures you the transition from your old space to your new, fresh renovation will be everything you dreamt it would be.',
+      ],
+    },
+  ]}
+  checklist={{
+    title: 'How a renovation runs',
+    lede: 'Careful planning keeps a remodel calm, predictable, and on schedule.',
+    items: [
+      'A great design first, from our in-house architectural department',
+      'Existing-conditions review before demolition begins',
+      'Temporary barriers, dust protection, and clear work zones',
+      'Permitted work — protecting your appraisals and tax records',
+      'Transparent allowances agreed before construction',
+      'Final walkthrough, punch list, and a satisfaction guarantee',
+    ],
+  }}
+/>
